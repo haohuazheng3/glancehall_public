@@ -29,6 +29,8 @@
   --m-rose: #f383a6;
   --m-cyan: #62cbe9;
   --m-lime: #b3dc62;
+  --m-violet: #c08bff;
+  --m-green: #4fd18b;
 
   --r-xl: 32px;
   --r-lg: 24px;
@@ -70,6 +72,8 @@
   --m-rose: #c93a6a;
   --m-cyan: #1384a8;
   --m-lime: #4d8a12;
+  --m-violet: #7c3fd0;
+  --m-green: #138a4f;
 }
 
 @media (prefers-color-scheme: light) {
@@ -98,6 +102,8 @@
     --m-rose: #c93a6a;
     --m-cyan: #1384a8;
     --m-lime: #4d8a12;
+    --m-violet: #7c3fd0;
+    --m-green: #138a4f;
   }
 }
 
@@ -411,6 +417,12 @@ main {
 }
 .m-lime {
   --m: var(--m-lime);
+}
+.m-violet {
+  --m: var(--m-violet);
+}
+.m-green {
+  --m: var(--m-green);
 }
 .m-dot {
   width: 8px;

@@ -41,7 +41,7 @@ export const FAQ = [
   },
   {
     q: "Will you add Gemini, Grok and other models?",
-    a: "Yes. Round 02, running in December 2026, re-runs the same eight briefs on the models released since Round 01, starting with OpenAI's GPT-6.3 Astra and GPT-6.2 Sol and Anthropic's Claude Fable 5.2. Google's Gemini 4 and xAI's Grok 4.7 are next, run through each company's own coding agent. Subscribe on the home page for one email when it is live.",
+    a: "Yes. Round 02, in December 2026, ran OpenAI's GPT-6.3 Astra and GPT-6.2 Sol through the same eight briefs, and their builds sit next to Round 01's on every build page. Anthropic's Claude Fable 5.2 is next, then Google's Gemini 4 and xAI's Grok 4.7, each run through its own company's coding agent. Subscribe on the home page for one email when they are live.",
   },
   {
     q: "How do I suggest a brief or report a problem?",

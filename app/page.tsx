@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { catalog, harnessLabel, listJoin, models, numberWord, tasks } from "@/lib/catalog";
+import { buildCount, catalog, currentModels, harnessLabel, listJoin, models, numberWord, tasks } from "@/lib/catalog";
 import { Stage, Arrow } from "@/components/Stage";
 import { TaskCard } from "@/components/TaskCard";
 import { ModelCard } from "@/components/ModelCard";
@@ -42,8 +42,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="stage" className={`wrap ${s.stageWrap}`} aria-label="All four models, playing side by side">
-        <Stage tasks={tasks} models={models} initial={tasks.find((t) => t.slug === "first-person-shooter")?.slug} />
+      <section id="stage" className={`wrap ${s.stageWrap}`} aria-label="The newest Claude and GPT models, playing side by side">
+        <Stage tasks={tasks} models={currentModels} initial={tasks.find((t) => t.slug === "first-person-shooter")?.slug} />
       </section>
 
       <section className="wrap section" aria-labelledby="rules-h">
@@ -68,7 +68,7 @@ export default function Home() {
         <div className={s.secHead}>
           <p className="eyebrow">{catalog.round.title}</p>
           <h2 id="builds-h" className="h2">
-            {numberWord(tasks.length, true)} briefs. {numberWord(models.length, true)} models. {numberWord(tasks.length * models.length, true)} builds.
+            {numberWord(tasks.length, true)} briefs. {numberWord(models.length, true)} models. {numberWord(buildCount(), true)} builds.
           </h2>
           <p className="lede">
             {listJoin(tasks.map((t) => t.category))}: the work developers actually ask models to do.
@@ -76,7 +76,7 @@ export default function Home() {
         </div>
         <div className={s.tasks}>
           {tasks.map((t, i) => (
-            <TaskCard key={t.slug} task={t} models={models} index={i} />
+            <TaskCard key={t.slug} task={t} models={currentModels} index={i} />
           ))}
         </div>
       </section>
@@ -89,8 +89,8 @@ export default function Home() {
               Names change what you see.
             </h2>
             <p className="lede">
-              Turn on blind mode and the builds become A, B, C and D. Pick the one you would ship, then reveal who made
-              it. Your pick stays in your browser; we don&apos;t count votes.
+              Turn on blind mode and the builds lose their names and become letters, A to {String.fromCharCode(64 + models.length)}. Pick the one you
+              would ship, then reveal who made it. Your pick stays in your browser; we don&apos;t count votes.
             </p>
             <Link href="/tasks/saas-landing-page?blind=1" className="btn btn-primary">
               Try it blind
@@ -109,7 +109,7 @@ export default function Home() {
 
       <section className="wrap section" aria-labelledby="models-h">
         <div className={s.secHead}>
-          <p className="eyebrow">In this round</p>
+          <p className="eyebrow">The models</p>
           <h2 id="models-h" className="h2">
             Each model through its own agent.
           </h2>

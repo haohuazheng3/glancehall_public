@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Model, Run, Task, ViewKind } from "@/lib/catalog";
-import { formatDuration, formatTokens } from "@/lib/catalog";
+import { formatDuration, formatTokens, numberWord } from "@/lib/catalog";
 import { VideoTile } from "./VideoTile";
 import { track } from "./Analytics";
 import s from "./TaskViewer.module.css";
 
 type Mode = "grid" | "duel" | "single";
-const LETTERS = ["A", "B", "C", "D", "E", "F"];
+const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 function shuffle<T>(a: T[]) {
   const b = [...a];
@@ -93,7 +93,7 @@ export function TaskViewer({ task, models }: { task: Task; models: Model[] }) {
         <div className={s.toolbar} role="toolbar" aria-label="Viewing options">
           <div className="seg" aria-label="Layout">
             <button aria-pressed={mode === "grid"} onClick={() => setMode("grid")}>
-              All four
+              All {numberWord(models.length)}
             </button>
             <button aria-pressed={mode === "duel"} onClick={() => setMode("duel")} disabled={hidden} title={hidden ? "Reveal first" : undefined}>
               Side by side
@@ -185,7 +185,7 @@ export function TaskViewer({ task, models }: { task: Task; models: Model[] }) {
       )}
 
       {mode === "grid" && (
-        <div className={`${s.grid} ${view === "mobile" ? s.gridPhone : ""}`}>
+        <div className={`${s.grid} ${view === "mobile" ? s.gridPhone : ""} ${models.length > 4 ? s.gridWide : ""}`}>
           {keysInOrder.map((key) => (
             <BuildCard
               key={`${key}-${view}`}
@@ -322,7 +322,13 @@ function BuildCard({
 
 function FactsTable({ task, models, hidden }: { task: Task; models: Model[]; hidden: boolean }) {
   if (hidden) return null;
-  const rows: { label: string; get: (r: Run | undefined) => string; note?: (r: Run | undefined) => string | undefined; hint?: string }[] = [
+  const rows: { label: string; get: (r: Run | undefined, m: Model) => string; note?: (r: Run | undefined) => string | undefined; hint?: string }[] = [
+    {
+      label: "Round",
+      get: (_r, m) => `Round ${m.round.replace(/^r/, "")}`,
+      hint: "Later rounds add new models to the same briefs, with the same prompt and rules. Each build was made once, in the round its model joined.",
+    },
+    { label: "Agent", get: (r, m) => (r?.cliVersion?.match(/\d+\.\d+\.\d+/) ? `${m.harness} ${r.cliVersion.match(/\d+\.\d+\.\d+/)![0]}` : m.harness) },
     { label: "Time to build", get: (r) => formatDuration(r?.seconds) },
     {
       label: "Attempts",
@@ -372,7 +378,7 @@ function FactsTable({ task, models, hidden }: { task: Task; models: Model[]; hid
                   const note = row.note?.(task.runs[m.key]);
                   return (
                     <td key={m.key} className="mono">
-                      {row.get(task.runs[m.key])}
+                      {row.get(task.runs[m.key], m)}
                       {note && <span className={`${s.hint} ${s.cellNote}`}>{note}</span>}
                     </td>
                   );

@@ -35,7 +35,7 @@ export default function About() {
             </tr>
             <tr>
               <th scope="row">Round 02</th>
-              <td>December 2026: the same 8 briefs on models released since, starting with GPT-6.3 Astra, GPT-6.2 Sol and Claude Fable 5.2</td>
+              <td>December 2026: GPT-6.3 Astra and GPT-6.2 Sol on the same 8 briefs, 16 builds; Claude Fable 5.2 joins when its runs finish</td>
             </tr>
             <tr>
               <th scope="row">Agents used</th>
@@ -85,8 +85,8 @@ export default function About() {
       </ul>
       <h2>What&apos;s next</h2>
       <p>
-        Round 01 covers two Claude models and two GPT models. Round 02 re-runs the same briefs on the models released since, and
-        adds Google&apos;s and xAI&apos;s coding agents. If there&apos;s a brief you&apos;d like to see, or a model we should add,{" "}
+        Round 01 covered two Claude models and two GPT models. Round 02 put OpenAI&apos;s newer GPT-6.3 Astra and GPT-6.2 Sol
+        through the same briefs; Claude Fable 5.2 and Google&apos;s and xAI&apos;s coding agents are next. If there&apos;s a brief you&apos;d like to see, or a model we should add,{" "}
         <Link href="/contact">tell us</Link>.
       </p>
     </DocPage>

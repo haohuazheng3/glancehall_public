@@ -15,8 +15,9 @@ import http from "node:http";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const ROUND = "r01";
-const OUT = path.join(ROOT, "media-out", ROUND);
+// Each model's builds are recorded under the round it joined in (r01/…, r02/…): media keys never collide.
+const roundOf = (model) => model.round || "r01";
+const outFor = (model) => path.join(ROOT, "media-out", roundOf(model));
 const MANIFEST = path.join(ROOT, "content", "media-manifest.json");
 const FRAMES_ROOT = path.join(ROOT, "bench", "record", ".frames");
 
@@ -112,7 +113,7 @@ function serve(dir) {
 // Copy the model's output plus any provided runtime files into the publishable build folder.
 function stageBuild(task, model) {
   const src = path.join(ROOT, "content/runs", task.dir, model.key, "files");
-  const dst = path.join(OUT, task.slug, model.key, "build");
+  const dst = path.join(outFor(model), task.slug, model.key, "build");
   fs.rmSync(dst, { recursive: true, force: true });
   fs.mkdirSync(dst, { recursive: true });
   fs.cpSync(src, dst, { recursive: true });
@@ -788,10 +789,10 @@ async function recordView(browser, task, model, view, buildUrl, outDir) {
   fs.rmSync(framesDir, { recursive: true, force: true });
   return {
     variant: {
-      mp4: `${ROUND}/${task.slug}/${model.key}/${view}.mp4`,
-      preview: `${ROUND}/${task.slug}/${model.key}/${view}-preview.mp4`,
-      poster: `${ROUND}/${task.slug}/${model.key}/${view}.jpg`,
-      posterSmall: `${ROUND}/${task.slug}/${model.key}/${view}-sm.jpg`,
+      mp4: `${roundOf(model)}/${task.slug}/${model.key}/${view}.mp4`,
+      preview: `${roundOf(model)}/${task.slug}/${model.key}/${view}-preview.mp4`,
+      poster: `${roundOf(model)}/${task.slug}/${model.key}/${view}.jpg`,
+      posterSmall: `${roundOf(model)}/${task.slug}/${model.key}/${view}-sm.jpg`,
       seconds: probeSeconds(`${base}.mp4`),
       width: size.width * dpr,
       height: size.height * dpr,
@@ -825,7 +826,7 @@ async function main() {
       }
       log(`record ${task.slug} / ${model.key}`);
       const buildDir = stageBuild(task, model);
-      const outDir = path.join(OUT, task.slug, model.key);
+      const outDir = path.join(outFor(model), task.slug, model.key);
       const srv = await serve(buildDir);
       const media = {};
       const runtime = { consoleErrors: [], pageErrors: [], notes: [] };

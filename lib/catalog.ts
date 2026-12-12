@@ -43,7 +43,15 @@ export type Model = {
   effortLabel: string;
   harness: string;
   accent: string;
+  // The round the model joined in ("r01", "r02"…). Its builds and videos live under that prefix.
+  round: string;
+  // The newest model of its line: the home stage and the share cards show these.
+  current?: boolean;
+  // The model this one replaces in its vendor's line-up, e.g. GPT-6.3 Astra succeeds GPT-6 Astra.
+  succeeds?: string;
 };
+
+export type Round = { id: string; title: string; date: string };
 
 export type Task = {
   slug: string;
@@ -61,7 +69,8 @@ export type Task = {
 };
 
 export type Catalog = {
-  round: { id: string; title: string; date: string };
+  round: Round;
+  rounds: Round[];
   models: Model[];
   tasks: Task[];
 };
@@ -70,6 +79,17 @@ export const catalog = data as unknown as Catalog;
 
 export const models = catalog.models;
 export const tasks = catalog.tasks;
+// One model per line, the newest: what the home stage plays.
+export const currentModels = models.filter((m) => m.current);
+
+export function roundOf(model: Model): Round {
+  return catalog.rounds.find((r) => r.id === model.round) ?? catalog.round;
+}
+
+// Builds that exist: models × briefs where the run finished (pending runs are not counted).
+export function buildCount() {
+  return tasks.reduce((n, t) => n + models.filter((m) => t.runs[m.key] && t.runs[m.key].status !== "pending").length, 0);
+}
 
 export function getTask(slug: string) {
   return tasks.find((t) => t.slug === slug);
@@ -123,9 +143,11 @@ export function primaryView(task: Task): ViewKind {
   return task.views[0] ?? "desktop";
 }
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 export function numberWord(n: number, capital = false) {
-  const w = n < WORDS.length ? WORDS[n] : n === 16 ? "sixteen" : n === 20 ? "twenty" : n === 24 ? "twenty-four" : n === 32 ? "thirty-two" : String(n);
+  const w =
+    n < WORDS.length ? WORDS[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? `-${WORDS[n % 10]}` : "") : String(n);
   return capital ? w.charAt(0).toUpperCase() + w.slice(1) : w;
 }
 

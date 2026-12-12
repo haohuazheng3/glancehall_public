@@ -8,7 +8,9 @@
     "effort": "max",
     "effortLabel": "Max effort",
     "harness": "Claude Code",
-    "accent": "amber"
+    "accent": "amber",
+    "round": "r01",
+    "current": true
   },
   {
     "key": "claude-fable-5-1",
@@ -19,7 +21,9 @@
     "effort": "max",
     "effortLabel": "Max effort",
     "harness": "Claude Code",
-    "accent": "rose"
+    "accent": "rose",
+    "round": "r01",
+    "current": true
   },
   {
     "key": "gpt-6-astra",
@@ -30,7 +34,9 @@
     "effort": "xhigh",
     "effortLabel": "Extra high reasoning",
     "harness": "Codex CLI",
-    "accent": "cyan"
+    "accent": "cyan",
+    "round": "r01",
+    "current": false
   },
   {
     "key": "gpt-6-1-sol",
@@ -41,6 +47,36 @@
     "effort": "xhigh",
     "effortLabel": "Extra high reasoning",
     "harness": "Codex CLI",
-    "accent": "lime"
+    "accent": "lime",
+    "round": "r01",
+    "current": false
+  },
+  {
+    "key": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "family": "GPT",
+    "model_id": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "effortLabel": "Extra high reasoning",
+    "harness": "Codex CLI",
+    "accent": "violet",
+    "round": "r02",
+    "current": true,
+    "succeeds": "gpt-6-astra"
+  },
+  {
+    "key": "gpt-6-2-sol",
+    "name": "GPT-6.2 Sol",
+    "vendor": "OpenAI",
+    "family": "GPT",
+    "model_id": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "effortLabel": "Extra high reasoning",
+    "harness": "Codex CLI",
+    "accent": "green",
+    "round": "r02",
+    "current": true,
+    "succeeds": "gpt-6-1-sol"
   }
 ]

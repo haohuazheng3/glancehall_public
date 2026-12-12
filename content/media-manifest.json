@@ -79,6 +79,46 @@
     "pageErrors": [],
     "notes": []
    }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T09:06:14.744771+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 20,
+     "width": 1440,
+     "height": 900,
+     "bytes": 11388372
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T09:01:09.339836+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 20,
+     "width": 1440,
+     "height": 900,
+     "bytes": 5922921
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
   }
  },
  "saas-landing-page": {
@@ -194,6 +234,66 @@
      "width": 780,
      "height": 1688,
      "bytes": 11656731
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T09:26:56.644966+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/saas-landing-page/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/saas-landing-page/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/saas-landing-page/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/saas-landing-page/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 25.4,
+     "width": 1440,
+     "height": 900,
+     "bytes": 4882726
+    },
+    "mobile": {
+     "mp4": "r02/saas-landing-page/gpt-6-3-astra/mobile.mp4",
+     "preview": "r02/saas-landing-page/gpt-6-3-astra/mobile-preview.mp4",
+     "poster": "r02/saas-landing-page/gpt-6-3-astra/mobile.jpg",
+     "posterSmall": "r02/saas-landing-page/gpt-6-3-astra/mobile-sm.jpg",
+     "seconds": 31.2,
+     "width": 780,
+     "height": 1688,
+     "bytes": 7327206
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T09:19:50.960382+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/saas-landing-page/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/saas-landing-page/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/saas-landing-page/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/saas-landing-page/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 22,
+     "width": 1440,
+     "height": 900,
+     "bytes": 2789187
+    },
+    "mobile": {
+     "mp4": "r02/saas-landing-page/gpt-6-2-sol/mobile.mp4",
+     "preview": "r02/saas-landing-page/gpt-6-2-sol/mobile-preview.mp4",
+     "poster": "r02/saas-landing-page/gpt-6-2-sol/mobile.jpg",
+     "posterSmall": "r02/saas-landing-page/gpt-6-2-sol/mobile-sm.jpg",
+     "seconds": 27.4,
+     "width": 780,
+     "height": 1688,
+     "bytes": 5128445
     }
    },
    "runtime": {
@@ -323,6 +423,66 @@
     "pageErrors": [],
     "notes": []
    }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T09:44:23.096688+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/analytics-dashboard/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/analytics-dashboard/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/analytics-dashboard/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/analytics-dashboard/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 34.4,
+     "width": 1440,
+     "height": 900,
+     "bytes": 1929108
+    },
+    "mobile": {
+     "mp4": "r02/analytics-dashboard/gpt-6-3-astra/mobile.mp4",
+     "preview": "r02/analytics-dashboard/gpt-6-3-astra/mobile-preview.mp4",
+     "poster": "r02/analytics-dashboard/gpt-6-3-astra/mobile.jpg",
+     "posterSmall": "r02/analytics-dashboard/gpt-6-3-astra/mobile-sm.jpg",
+     "seconds": 14.9,
+     "width": 780,
+     "height": 1688,
+     "bytes": 2594521
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T09:33:32.120490+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/analytics-dashboard/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/analytics-dashboard/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/analytics-dashboard/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/analytics-dashboard/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 35.2,
+     "width": 1440,
+     "height": 900,
+     "bytes": 2196796
+    },
+    "mobile": {
+     "mp4": "r02/analytics-dashboard/gpt-6-2-sol/mobile.mp4",
+     "preview": "r02/analytics-dashboard/gpt-6-2-sol/mobile-preview.mp4",
+     "poster": "r02/analytics-dashboard/gpt-6-2-sol/mobile.jpg",
+     "posterSmall": "r02/analytics-dashboard/gpt-6-2-sol/mobile-sm.jpg",
+     "seconds": 14.3,
+     "width": 780,
+     "height": 1688,
+     "bytes": 2406949
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
   }
  },
  "first-person-shooter": {
@@ -407,6 +567,50 @@
     "pageErrors": [],
     "notes": [
      "desktop: Game over at 25.5s; pressed Restart"
+    ]
+   }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T10:11:05.341682+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/first-person-shooter/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/first-person-shooter/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/first-person-shooter/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/first-person-shooter/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 40,
+     "width": 1440,
+     "height": 900,
+     "bytes": 45734033
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": [
+     "desktop: Game over at 34.5s; pressed Restart"
+    ]
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T09:52:28.738898+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/first-person-shooter/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/first-person-shooter/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/first-person-shooter/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/first-person-shooter/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 40,
+     "width": 1440,
+     "height": 900,
+     "bytes": 26180743
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": [
+     "desktop: Game over at 18.5s; pressed Restart"
     ]
    }
   }
@@ -531,6 +735,68 @@
     "pageErrors": [],
     "notes": []
    }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T10:32:52.442290+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/open-brief/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/open-brief/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/open-brief/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/open-brief/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 13.4,
+     "width": 1440,
+     "height": 900,
+     "bytes": 7411763
+    },
+    "mobile": {
+     "mp4": "r02/open-brief/gpt-6-3-astra/mobile.mp4",
+     "preview": "r02/open-brief/gpt-6-3-astra/mobile-preview.mp4",
+     "poster": "r02/open-brief/gpt-6-3-astra/mobile.jpg",
+     "posterSmall": "r02/open-brief/gpt-6-3-astra/mobile-sm.jpg",
+     "seconds": 17.6,
+     "width": 780,
+     "height": 1688,
+     "bytes": 6987707
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T10:05:24.839392+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/open-brief/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/open-brief/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/open-brief/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/open-brief/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 10.8,
+     "width": 1440,
+     "height": 900,
+     "bytes": 2205264
+    },
+    "mobile": {
+     "mp4": "r02/open-brief/gpt-6-2-sol/mobile.mp4",
+     "preview": "r02/open-brief/gpt-6-2-sol/mobile-preview.mp4",
+     "poster": "r02/open-brief/gpt-6-2-sol/mobile.jpg",
+     "posterSmall": "r02/open-brief/gpt-6-2-sol/mobile-sm.jpg",
+     "seconds": 10.4,
+     "width": 780,
+     "height": 1688,
+     "bytes": 3439051
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": [
+     "mobile: No visible control for \"menu\""
+    ]
+   }
   }
  },
  "mobile-finance-app": {
@@ -606,6 +872,46 @@
      "width": 780,
      "height": 1688,
      "bytes": 3118588
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T10:50:43.993261+00:00",
+   "media": {
+    "mobile": {
+     "mp4": "r02/mobile-finance-app/gpt-6-3-astra/mobile.mp4",
+     "preview": "r02/mobile-finance-app/gpt-6-3-astra/mobile-preview.mp4",
+     "poster": "r02/mobile-finance-app/gpt-6-3-astra/mobile.jpg",
+     "posterSmall": "r02/mobile-finance-app/gpt-6-3-astra/mobile-sm.jpg",
+     "seconds": 23.4,
+     "width": 780,
+     "height": 1688,
+     "bytes": 2696118
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T10:15:50.755358+00:00",
+   "media": {
+    "mobile": {
+     "mp4": "r02/mobile-finance-app/gpt-6-2-sol/mobile.mp4",
+     "preview": "r02/mobile-finance-app/gpt-6-2-sol/mobile-preview.mp4",
+     "poster": "r02/mobile-finance-app/gpt-6-2-sol/mobile.jpg",
+     "posterSmall": "r02/mobile-finance-app/gpt-6-2-sol/mobile-sm.jpg",
+     "seconds": 24.2,
+     "width": 780,
+     "height": 1688,
+     "bytes": 2007176
     }
    },
    "runtime": {
@@ -735,6 +1041,66 @@
     "pageErrors": [],
     "notes": []
    }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T11:08:25.642875+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/kanban-board/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/kanban-board/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/kanban-board/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/kanban-board/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 26.4,
+     "width": 1440,
+     "height": 900,
+     "bytes": 1331108
+    },
+    "mobile": {
+     "mp4": "r02/kanban-board/gpt-6-3-astra/mobile.mp4",
+     "preview": "r02/kanban-board/gpt-6-3-astra/mobile-preview.mp4",
+     "poster": "r02/kanban-board/gpt-6-3-astra/mobile.jpg",
+     "posterSmall": "r02/kanban-board/gpt-6-3-astra/mobile-sm.jpg",
+     "seconds": 14,
+     "width": 780,
+     "height": 1688,
+     "bytes": 886934
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T10:30:07.125242+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/kanban-board/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/kanban-board/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/kanban-board/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/kanban-board/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 26.7,
+     "width": 1440,
+     "height": 900,
+     "bytes": 888195
+    },
+    "mobile": {
+     "mp4": "r02/kanban-board/gpt-6-2-sol/mobile.mp4",
+     "preview": "r02/kanban-board/gpt-6-2-sol/mobile-preview.mp4",
+     "poster": "r02/kanban-board/gpt-6-2-sol/mobile.jpg",
+     "posterSmall": "r02/kanban-board/gpt-6-2-sol/mobile-sm.jpg",
+     "seconds": 14.1,
+     "width": 780,
+     "height": 1688,
+     "bytes": 687593
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
   }
  },
  "moba-lane": {
@@ -810,6 +1176,46 @@
      "width": 1440,
      "height": 900,
      "bytes": 55836063
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-3-astra": {
+   "recordedFor": "2026-12-12T11:36:28.091807+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/moba-lane/gpt-6-3-astra/desktop.mp4",
+     "preview": "r02/moba-lane/gpt-6-3-astra/desktop-preview.mp4",
+     "poster": "r02/moba-lane/gpt-6-3-astra/desktop.jpg",
+     "posterSmall": "r02/moba-lane/gpt-6-3-astra/desktop-sm.jpg",
+     "seconds": 60,
+     "width": 1440,
+     "height": 900,
+     "bytes": 46865899
+    }
+   },
+   "runtime": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "notes": []
+   }
+  },
+  "gpt-6-2-sol": {
+   "recordedFor": "2026-12-12T10:52:49.060301+00:00",
+   "media": {
+    "desktop": {
+     "mp4": "r02/moba-lane/gpt-6-2-sol/desktop.mp4",
+     "preview": "r02/moba-lane/gpt-6-2-sol/desktop-preview.mp4",
+     "poster": "r02/moba-lane/gpt-6-2-sol/desktop.jpg",
+     "posterSmall": "r02/moba-lane/gpt-6-2-sol/desktop-sm.jpg",
+     "seconds": 60,
+     "width": 1440,
+     "height": 900,
+     "bytes": 30382612
     }
    },
    "runtime": {

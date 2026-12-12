@@ -33,8 +33,8 @@ export const CATEGORIES = [
   {
     slug: "model-reviews",
     title: "Model reviews",
-    h1: "LLM comparison: the four models we test, in facts and builds",
-    metaTitle: "LLM comparison: the four models we test",
+    h1: "LLM comparison: the models we test, in facts and builds",
+    metaTitle: "LLM comparison: every model we test, in builds",
     description: "Claude Opus 5.5, Claude Fable 5.1, GPT-6 Astra and GPT-6.1 Sol reviewed by their output: release facts, prices, run times, token use and eight builds each, side by side.",
     keywords: ["llm comparison", "ai model reviews"],
   },

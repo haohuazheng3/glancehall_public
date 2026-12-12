@@ -1,9 +1,21 @@
 {
  "round": {
-  "id": "r01",
-  "title": "Round 01",
-  "date": "2026-10-22"
+  "id": "r02",
+  "title": "Round 02",
+  "date": "2026-12-12"
  },
+ "rounds": [
+  {
+   "id": "r01",
+   "title": "Round 01",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "r02",
+   "title": "Round 02",
+   "date": "2026-12-12"
+  }
+ ],
  "models": [
   {
    "key": "claude-opus-5-5",
@@ -14,7 +26,9 @@
    "effort": "max",
    "effortLabel": "Max effort",
    "harness": "Claude Code",
-   "accent": "amber"
+   "accent": "amber",
+   "round": "r01",
+   "current": true
   },
   {
    "key": "claude-fable-5-1",
@@ -25,7 +39,9 @@
    "effort": "max",
    "effortLabel": "Max effort",
    "harness": "Claude Code",
-   "accent": "rose"
+   "accent": "rose",
+   "round": "r01",
+   "current": true
   },
   {
    "key": "gpt-6-astra",
@@ -36,7 +52,9 @@
    "effort": "xhigh",
    "effortLabel": "Extra high reasoning",
    "harness": "Codex CLI",
-   "accent": "cyan"
+   "accent": "cyan",
+   "round": "r01",
+   "current": false
   },
   {
    "key": "gpt-6-1-sol",
@@ -47,7 +65,37 @@
    "effort": "xhigh",
    "effortLabel": "Extra high reasoning",
    "harness": "Codex CLI",
-   "accent": "lime"
+   "accent": "lime",
+   "round": "r01",
+   "current": false
+  },
+  {
+   "key": "gpt-6-3-astra",
+   "name": "GPT-6.3 Astra",
+   "vendor": "OpenAI",
+   "family": "GPT",
+   "model_id": "gpt-6.3-astra",
+   "effort": "xhigh",
+   "effortLabel": "Extra high reasoning",
+   "harness": "Codex CLI",
+   "accent": "violet",
+   "round": "r02",
+   "current": true,
+   "succeeds": "gpt-6-astra"
+  },
+  {
+   "key": "gpt-6-2-sol",
+   "name": "GPT-6.2 Sol",
+   "vendor": "OpenAI",
+   "family": "GPT",
+   "model_id": "gpt-6.2-sol",
+   "effort": "xhigh",
+   "effortLabel": "Extra high reasoning",
+   "harness": "Codex CLI",
+   "accent": "green",
+   "round": "r02",
+   "current": true,
+   "succeeds": "gpt-6-1-sol"
   }
  ],
  "tasks": [
@@ -248,6 +296,98 @@
        "width": 780,
        "height": 1688,
        "bytes": 4984190
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1241.9,
+     "startedAt": "2026-12-12T09:06:14.750219+00:00",
+     "finishedAt": "2026-12-12T09:26:56.644966+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 2911897,
+     "outputTokens": 40798,
+     "turns": 1,
+     "apiCostUsd": 3.25,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 73407,
+     "artifact": "r02/saas-landing-page/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/saas-landing-page/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/saas-landing-page/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/saas-landing-page/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/saas-landing-page/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 25.4,
+       "width": 1440,
+       "height": 900,
+       "bytes": 4882726
+      },
+      "mobile": {
+       "mp4": "r02/saas-landing-page/gpt-6-3-astra/mobile.mp4",
+       "preview": "r02/saas-landing-page/gpt-6-3-astra/mobile-preview.mp4",
+       "poster": "r02/saas-landing-page/gpt-6-3-astra/mobile.jpg",
+       "posterSmall": "r02/saas-landing-page/gpt-6-3-astra/mobile-sm.jpg",
+       "seconds": 31.2,
+       "width": 780,
+       "height": 1688,
+       "bytes": 7327206
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1121.6,
+     "startedAt": "2026-12-12T09:01:09.351765+00:00",
+     "finishedAt": "2026-12-12T09:19:50.960382+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 934904,
+     "outputTokens": 33821,
+     "turns": 1,
+     "apiCostUsd": 0.49,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 67754,
+     "artifact": "r02/saas-landing-page/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/saas-landing-page/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/saas-landing-page/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/saas-landing-page/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/saas-landing-page/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 22,
+       "width": 1440,
+       "height": 900,
+       "bytes": 2789187
+      },
+      "mobile": {
+       "mp4": "r02/saas-landing-page/gpt-6-2-sol/mobile.mp4",
+       "preview": "r02/saas-landing-page/gpt-6-2-sol/mobile-preview.mp4",
+       "poster": "r02/saas-landing-page/gpt-6-2-sol/mobile.jpg",
+       "posterSmall": "r02/saas-landing-page/gpt-6-2-sol/mobile-sm.jpg",
+       "seconds": 27.4,
+       "width": 780,
+       "height": 1688,
+       "bytes": 5128445
       }
      },
      "runtime": {
@@ -464,6 +604,98 @@
       "pageErrors": [],
       "notes": []
      }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1046.5,
+     "startedAt": "2026-12-12T09:26:56.661297+00:00",
+     "finishedAt": "2026-12-12T09:44:23.096688+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 3161769,
+     "outputTokens": 35641,
+     "turns": 1,
+     "apiCostUsd": 3.1,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 414605,
+     "artifact": "r02/analytics-dashboard/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/analytics-dashboard/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/analytics-dashboard/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/analytics-dashboard/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/analytics-dashboard/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 34.4,
+       "width": 1440,
+       "height": 900,
+       "bytes": 1929108
+      },
+      "mobile": {
+       "mp4": "r02/analytics-dashboard/gpt-6-3-astra/mobile.mp4",
+       "preview": "r02/analytics-dashboard/gpt-6-3-astra/mobile-preview.mp4",
+       "poster": "r02/analytics-dashboard/gpt-6-3-astra/mobile.jpg",
+       "posterSmall": "r02/analytics-dashboard/gpt-6-3-astra/mobile-sm.jpg",
+       "seconds": 14.9,
+       "width": 780,
+       "height": 1688,
+       "bytes": 2594521
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 821.1,
+     "startedAt": "2026-12-12T09:19:50.969651+00:00",
+     "finishedAt": "2026-12-12T09:33:32.120490+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 1394577,
+     "outputTokens": 32432,
+     "turns": 1,
+     "apiCostUsd": 0.56,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 67470,
+     "artifact": "r02/analytics-dashboard/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/analytics-dashboard/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/analytics-dashboard/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/analytics-dashboard/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/analytics-dashboard/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 35.2,
+       "width": 1440,
+       "height": 900,
+       "bytes": 2196796
+      },
+      "mobile": {
+       "mp4": "r02/analytics-dashboard/gpt-6-2-sol/mobile.mp4",
+       "preview": "r02/analytics-dashboard/gpt-6-2-sol/mobile-preview.mp4",
+       "poster": "r02/analytics-dashboard/gpt-6-2-sol/mobile.jpg",
+       "posterSmall": "r02/analytics-dashboard/gpt-6-2-sol/mobile-sm.jpg",
+       "seconds": 14.3,
+       "width": 780,
+       "height": 1688,
+       "bytes": 2406949
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
     }
    }
   },
@@ -623,6 +855,78 @@
        "height": 900,
        "bytes": 3801156,
        "posterSmall": "r01/spinning-hexagon-physics/gpt-6-1-sol/desktop-sm.jpg"
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 796.1,
+     "startedAt": "2026-12-12T08:52:58.610842+00:00",
+     "finishedAt": "2026-12-12T09:06:14.744771+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 1708460,
+     "outputTokens": 25044,
+     "turns": 1,
+     "apiCostUsd": 2.01,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 25352,
+     "artifact": "r02/spinning-hexagon-physics/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/spinning-hexagon-physics/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 20,
+       "width": 1440,
+       "height": 900,
+       "bytes": 11388372
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 490.7,
+     "startedAt": "2026-12-12T08:52:58.610421+00:00",
+     "finishedAt": "2026-12-12T09:01:09.339836+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 590362,
+     "outputTokens": 21960,
+     "turns": 1,
+     "apiCostUsd": 0.34,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 23104,
+     "artifact": "r02/spinning-hexagon-physics/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/spinning-hexagon-physics/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 20,
+       "width": 1440,
+       "height": 900,
+       "bytes": 5922921
       }
      },
      "runtime": {
@@ -825,6 +1129,97 @@
        "desktop: Game over at 35.5s; pressed Restart"
       ]
      }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1602.4,
+     "startedAt": "2026-12-12T09:44:23.115307+00:00",
+     "finishedAt": "2026-12-12T10:11:05.341682+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 7016582,
+     "outputTokens": 53001,
+     "turns": 1,
+     "apiCostUsd": 5.44,
+     "files": [
+      "arena.js",
+      "art.js",
+      "audio.js",
+      "effects.js",
+      "game.js",
+      "index.html",
+      "machines.js",
+      "navigation.js",
+      "style.css",
+      "title.js",
+      "weapon.js"
+     ],
+     "sourceBytes": 82826,
+     "artifact": "r02/first-person-shooter/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/first-person-shooter/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/first-person-shooter/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/first-person-shooter/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/first-person-shooter/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 40,
+       "width": 1440,
+       "height": 900,
+       "bytes": 45734033
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": [
+       "desktop: Game over at 34.5s; pressed Restart"
+      ]
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1136.6,
+     "startedAt": "2026-12-12T09:33:32.151065+00:00",
+     "finishedAt": "2026-12-12T09:52:28.738898+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 1894259,
+     "outputTokens": 53173,
+     "turns": 1,
+     "apiCostUsd": 0.82,
+     "files": [
+      "arena.js",
+      "game.js",
+      "index.html",
+      "models.js",
+      "style.css",
+      "systems.js"
+     ],
+     "sourceBytes": 99023,
+     "artifact": "r02/first-person-shooter/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/first-person-shooter/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/first-person-shooter/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/first-person-shooter/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/first-person-shooter/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 40,
+       "width": 1440,
+       "height": 900,
+       "bytes": 26180743
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": [
+       "desktop: Game over at 18.5s; pressed Restart"
+      ]
+     }
     }
    }
   },
@@ -988,6 +1383,78 @@
        "width": 780,
        "height": 1688,
        "bytes": 2278797
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1071.6,
+     "startedAt": "2026-12-12T10:32:52.448895+00:00",
+     "finishedAt": "2026-12-12T10:50:43.993261+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 3189279,
+     "outputTokens": 37120,
+     "turns": 1,
+     "apiCostUsd": 3.19,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 119547,
+     "artifact": "r02/mobile-finance-app/gpt-6-3-astra/build/index.html",
+     "media": {
+      "mobile": {
+       "mp4": "r02/mobile-finance-app/gpt-6-3-astra/mobile.mp4",
+       "preview": "r02/mobile-finance-app/gpt-6-3-astra/mobile-preview.mp4",
+       "poster": "r02/mobile-finance-app/gpt-6-3-astra/mobile.jpg",
+       "posterSmall": "r02/mobile-finance-app/gpt-6-3-astra/mobile-sm.jpg",
+       "seconds": 23.4,
+       "width": 780,
+       "height": 1688,
+       "bytes": 2696118
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 625.9,
+     "startedAt": "2026-12-12T10:05:24.863279+00:00",
+     "finishedAt": "2026-12-12T10:15:50.755358+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 1210726,
+     "outputTokens": 27238,
+     "turns": 1,
+     "apiCostUsd": 0.48,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 50951,
+     "artifact": "r02/mobile-finance-app/gpt-6-2-sol/build/index.html",
+     "media": {
+      "mobile": {
+       "mp4": "r02/mobile-finance-app/gpt-6-2-sol/mobile.mp4",
+       "preview": "r02/mobile-finance-app/gpt-6-2-sol/mobile-preview.mp4",
+       "poster": "r02/mobile-finance-app/gpt-6-2-sol/mobile.jpg",
+       "posterSmall": "r02/mobile-finance-app/gpt-6-2-sol/mobile-sm.jpg",
+       "seconds": 24.2,
+       "width": 780,
+       "height": 1688,
+       "bytes": 2007176
       }
      },
      "runtime": {
@@ -1203,6 +1670,92 @@
       "pageErrors": [],
       "notes": []
      }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1682.4,
+     "startedAt": "2026-12-12T11:08:25.670005+00:00",
+     "finishedAt": "2026-12-12T11:36:28.091807+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 8678948,
+     "outputTokens": 60196,
+     "turns": 1,
+     "apiCostUsd": 6.46,
+     "files": [
+      "field.js",
+      "game.js",
+      "hud.js",
+      "index.html",
+      "lane.js",
+      "sound.js",
+      "style.css",
+      "vista.js"
+     ],
+     "sourceBytes": 96743,
+     "artifact": "r02/moba-lane/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/moba-lane/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/moba-lane/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/moba-lane/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/moba-lane/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 60,
+       "width": 1440,
+       "height": 900,
+       "bytes": 46865899
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1361.9,
+     "startedAt": "2026-12-12T10:30:07.152439+00:00",
+     "finishedAt": "2026-12-12T10:52:49.060301+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 3825310,
+     "outputTokens": 61718,
+     "turns": 1,
+     "apiCostUsd": 1.11,
+     "files": [
+      "arena.js",
+      "effects.js",
+      "game.js",
+      "index.html",
+      "interface.js",
+      "navigation.js",
+      "sound.js",
+      "style.css"
+     ],
+     "sourceBytes": 120005,
+     "artifact": "r02/moba-lane/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/moba-lane/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/moba-lane/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/moba-lane/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/moba-lane/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 60,
+       "width": 1440,
+       "height": 900,
+       "bytes": 30382612
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
     }
    }
   },
@@ -1410,6 +1963,100 @@
       "pageErrors": [],
       "notes": []
      }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1307.0,
+     "startedAt": "2026-12-12T10:11:05.361859+00:00",
+     "finishedAt": "2026-12-12T10:32:52.442290+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 3261850,
+     "outputTokens": 39968,
+     "turns": 1,
+     "apiCostUsd": 3.23,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 205899,
+     "artifact": "r02/open-brief/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/open-brief/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/open-brief/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/open-brief/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/open-brief/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 13.4,
+       "width": 1440,
+       "height": 900,
+       "bytes": 7411763
+      },
+      "mobile": {
+       "mp4": "r02/open-brief/gpt-6-3-astra/mobile.mp4",
+       "preview": "r02/open-brief/gpt-6-3-astra/mobile-preview.mp4",
+       "poster": "r02/open-brief/gpt-6-3-astra/mobile.jpg",
+       "posterSmall": "r02/open-brief/gpt-6-3-astra/mobile-sm.jpg",
+       "seconds": 17.6,
+       "width": 780,
+       "height": 1688,
+       "bytes": 6987707
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 776.2,
+     "startedAt": "2026-12-12T09:52:28.790776+00:00",
+     "finishedAt": "2026-12-12T10:05:24.839392+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 1702534,
+     "outputTokens": 31629,
+     "turns": 1,
+     "apiCostUsd": 0.55,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 54539,
+     "artifact": "r02/open-brief/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/open-brief/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/open-brief/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/open-brief/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/open-brief/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 10.8,
+       "width": 1440,
+       "height": 900,
+       "bytes": 2205264
+      },
+      "mobile": {
+       "mp4": "r02/open-brief/gpt-6-2-sol/mobile.mp4",
+       "preview": "r02/open-brief/gpt-6-2-sol/mobile-preview.mp4",
+       "poster": "r02/open-brief/gpt-6-2-sol/mobile.jpg",
+       "posterSmall": "r02/open-brief/gpt-6-2-sol/mobile-sm.jpg",
+       "seconds": 10.4,
+       "width": 780,
+       "height": 1688,
+       "bytes": 3439051
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": [
+       "mobile: No visible control for \"menu\""
+      ]
+     }
     }
    }
   },
@@ -1614,6 +2261,98 @@
        "width": 780,
        "height": 1688,
        "bytes": 675201
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-3-astra": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 1061.6,
+     "startedAt": "2026-12-12T10:50:44.005698+00:00",
+     "finishedAt": "2026-12-12T11:08:25.642875+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 2665589,
+     "outputTokens": 37368,
+     "turns": 1,
+     "apiCostUsd": 2.9,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 136540,
+     "artifact": "r02/kanban-board/gpt-6-3-astra/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/kanban-board/gpt-6-3-astra/desktop.mp4",
+       "preview": "r02/kanban-board/gpt-6-3-astra/desktop-preview.mp4",
+       "poster": "r02/kanban-board/gpt-6-3-astra/desktop.jpg",
+       "posterSmall": "r02/kanban-board/gpt-6-3-astra/desktop-sm.jpg",
+       "seconds": 26.4,
+       "width": 1440,
+       "height": 900,
+       "bytes": 1331108
+      },
+      "mobile": {
+       "mp4": "r02/kanban-board/gpt-6-3-astra/mobile.mp4",
+       "preview": "r02/kanban-board/gpt-6-3-astra/mobile-preview.mp4",
+       "poster": "r02/kanban-board/gpt-6-3-astra/mobile.jpg",
+       "posterSmall": "r02/kanban-board/gpt-6-3-astra/mobile-sm.jpg",
+       "seconds": 14,
+       "width": 780,
+       "height": 1688,
+       "bytes": 886934
+      }
+     },
+     "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notes": []
+     }
+    },
+    "gpt-6-2-sol": {
+     "status": "ok",
+     "blocked": false,
+     "seconds": 856.3,
+     "startedAt": "2026-12-12T10:15:50.780093+00:00",
+     "finishedAt": "2026-12-12T10:30:07.125242+00:00",
+     "cliVersion": "codex-cli 0.177.3",
+     "attempts": 1,
+     "attemptNotes": [],
+     "inputTokens": 2159236,
+     "outputTokens": 37637,
+     "turns": 1,
+     "apiCostUsd": 0.7,
+     "files": [
+      "index.html"
+     ],
+     "sourceBytes": 62902,
+     "artifact": "r02/kanban-board/gpt-6-2-sol/build/index.html",
+     "media": {
+      "desktop": {
+       "mp4": "r02/kanban-board/gpt-6-2-sol/desktop.mp4",
+       "preview": "r02/kanban-board/gpt-6-2-sol/desktop-preview.mp4",
+       "poster": "r02/kanban-board/gpt-6-2-sol/desktop.jpg",
+       "posterSmall": "r02/kanban-board/gpt-6-2-sol/desktop-sm.jpg",
+       "seconds": 26.7,
+       "width": 1440,
+       "height": 900,
+       "bytes": 888195
+      },
+      "mobile": {
+       "mp4": "r02/kanban-board/gpt-6-2-sol/mobile.mp4",
+       "preview": "r02/kanban-board/gpt-6-2-sol/mobile-preview.mp4",
+       "poster": "r02/kanban-board/gpt-6-2-sol/mobile.jpg",
+       "posterSmall": "r02/kanban-board/gpt-6-2-sol/mobile-sm.jpg",
+       "seconds": 14.1,
+       "width": 780,
+       "height": 1688,
+       "bytes": 687593
       }
      },
      "runtime": {

@@ -7,7 +7,7 @@ import { primaryView } from "@/lib/catalog";
 import { VideoTile } from "./VideoTile";
 import s from "./Stage.module.css";
 
-// The hero stage: one task at a time, all four models playing at once.
+// The hero stage: one task at a time, the newest model of each line playing at once.
 export function Stage({ tasks, models, initial }: { tasks: Task[]; models: Model[]; initial?: string }) {
   const [slug, setSlug] = useState(initial ?? tasks[0]?.slug);
   const task = tasks.find((t) => t.slug === slug) ?? tasks[0];

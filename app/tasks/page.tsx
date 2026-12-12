@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { briefNouns, catalog, listJoin, models, numberWord, tasks } from "@/lib/catalog";
+import { briefNouns, catalog, currentModels, listJoin, numberWord, tasks } from "@/lib/catalog";
 import { TaskCard } from "@/components/TaskCard";
 import s from "../listing.module.css";
 
@@ -22,7 +22,7 @@ export default function TasksPage() {
       </header>
       <div className={s.grid2}>
         {tasks.map((t, i) => (
-          <TaskCard key={t.slug} task={t} models={models} index={i} />
+          <TaskCard key={t.slug} task={t} models={currentModels} index={i} />
         ))}
       </div>
     </div>

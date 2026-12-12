@@ -11,7 +11,13 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ROUND = {"id": "r01", "title": "Round 01", "date": "2026-10-22"}
+# Every round adds models to the same eight briefs. A model's builds live under its own round's media
+# prefix (r01/…, r02/…), so earlier recordings are never overwritten. The last round is "current".
+ROUNDS = [
+    {"id": "r01", "title": "Round 01", "date": "2026-10-22"},
+    {"id": "r02", "title": "Round 02", "date": "2026-12-12"},
+]
+ROUND = ROUNDS[-1]
 
 # List API prices per million tokens, checked 2026-10-21 on developers.openai.com (model pages).
 # Claude Code reports its own API-equivalent cost per run, so only the Codex runs are priced here.
@@ -103,14 +109,14 @@ def main():
                 "apiCostUsd": api_cost(m["key"], meta, ROOT / "content" / "runs" / tdir.name / m["key"] / "transcript.jsonl"),
                 "files": files,
                 "sourceBytes": sum((files_dir / f).stat().st_size for f in files) if files else 0,
-                "artifact": f"{ROUND['id']}/{task['slug']}/{m['key']}/build/index.html" if meta.get("status") == "ok" else None,
+                "artifact": f"{m.get('round', 'r01')}/{task['slug']}/{m['key']}/build/index.html" if meta.get("status") == "ok" else None,
                 "media": media.get("media", {}),
                 "runtime": media.get("runtime"),  # null until the build has been recorded
             }
         task["runs"] = runs
         tasks.append(task)
     tasks.sort(key=lambda t: t["order"])
-    out = {"round": ROUND, "models": models, "tasks": tasks}
+    out = {"round": ROUND, "rounds": ROUNDS, "models": models, "tasks": tasks}
     (ROOT / "content" / "catalog.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     done = sum(1 for t in tasks for r in t["runs"].values() if r["status"] != "pending")
     print(f"catalog: {len(tasks)} tasks, {len(models)} models, {done} runs recorded")

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { catalog, getTask, models, primaryView, tasks } from "@/lib/catalog";
+import { getTask, models, primaryView, roundOf, tasks } from "@/lib/catalog";
 import { mediaUrl } from "@/lib/site";
 import { JsonLd, breadcrumbLd, videoLd } from "@/lib/seo";
 import { TaskViewer } from "@/components/TaskViewer";
@@ -34,7 +34,12 @@ export default async function TaskPage({ params }: { params: Promise<{ task: str
   const idx = tasks.findIndex((t) => t.slug === task.slug);
   const prev = tasks[(idx - 1 + tasks.length) % tasks.length];
   const next = tasks[(idx + 1) % tasks.length];
-  const recorded = new Date(catalog.round.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  // Rounds that have a build on this page, oldest first: "Oct 22 and Dec 12, 2026".
+  const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", o);
+  const dates = [...new Set(models.filter((m) => task.runs[m.key]?.status === "ok").map((m) => roundOf(m).date))].sort();
+  const recorded = dates.length
+    ? dates.map((d, i) => fmt(d, i === dates.length - 1 ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", day: "numeric" })).join(" and ")
+    : "";
   const videos = models
     .map((m) => ({ m, v: task.runs[m.key]?.media?.[primaryView(task)] }))
     .filter((x) => x.v?.mp4 && x.v?.poster)
@@ -45,7 +50,7 @@ export default async function TaskPage({ params }: { params: Promise<{ task: str
         // Portrait recordings keep their own size; the schema just needs real numbers.
         thumbnailUrl: mediaUrl(v!.poster)!,
         contentUrl: mediaUrl(v!.mp4)!,
-        uploadDate: `${catalog.round.date}T12:00:00Z`,
+        uploadDate: `${roundOf(m).date}T12:00:00Z`,
         durationSec: v!.seconds,
         pagePath: `/tasks/${task.slug}`,
       })
@@ -73,7 +78,7 @@ export default async function TaskPage({ params }: { params: Promise<{ task: str
         <p className={s.meta}>
           <span className="chip">{task.category}</span>
           <span className="chip">{models.length} models · one shot each</span>
-          <span className="chip">Recorded {recorded}</span>
+          {recorded && <span className="chip">Recorded {recorded}</span>}
         </p>
       </div>
 

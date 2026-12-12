@@ -15,12 +15,15 @@ test("every task has a prompt, a unique slug and an entry for every model", () =
 });
 
 test("finished runs point at a published build and recorded media paths look right", () => {
+  // Each model's builds live under the round it was tested in (r01, r02, ...), never under another round.
+  const roundOf = Object.fromEntries(catalog.models.map((m) => [m.key, m.round || "r01"]));
   for (const t of catalog.tasks) {
     for (const [key, r] of Object.entries(t.runs)) {
       if (r.status !== "ok") continue;
-      assert.equal(r.artifact, `${catalog.round.id}/${t.slug}/${key}/build/index.html`);
+      assert.ok(catalog.rounds.some((x) => x.id === roundOf[key]), `${key} has an unknown round`);
+      assert.equal(r.artifact, `${roundOf[key]}/${t.slug}/${key}/build/index.html`);
       for (const v of Object.values(r.media ?? {})) {
-        assert.match(v.mp4, new RegExp(`^${catalog.round.id}/${t.slug}/${key}/`));
+        assert.match(v.mp4, new RegExp(`^${roundOf[key]}/${t.slug}/${key}/`));
         assert.ok(v.poster && v.preview, `${t.slug}/${key} media incomplete`);
       }
     }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { harnessLabel, listJoin, models, numberWord, tasks } from "@/lib/catalog";
+import { harnessLabel, listJoin, models, numberWord, roundOf, tasks } from "@/lib/catalog";
 import { DocPage } from "@/components/DocPage";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function Methodology() {
 
       <h2>The briefs</h2>
       <p>
-        Round 01 has {numberWord(tasks.length)} briefs ({listJoin(tasks.map((t) => t.category.toLowerCase()))}) chosen to
+        Every round uses the same {numberWord(tasks.length)} briefs ({listJoin(tasks.map((t) => t.category.toLowerCase()))}), chosen to
         cover the work developers most often hand to a model. Each brief fixes the content (product name, copy facts, prices,
         the dataset, the controls) so the differences you see come from how well each model executes, not from what it
         decided to make. The one exception is the open brief, which fixes nothing on purpose.
@@ -53,6 +53,7 @@ export default function Methodology() {
         <thead>
           <tr>
             <th>Model</th>
+            <th>Round</th>
             <th>Effort</th>
             <th>Harness</th>
           </tr>
@@ -61,6 +62,7 @@ export default function Methodology() {
           {models.map((m) => (
             <tr key={m.key}>
               <td>{m.name}</td>
+              <td>{roundOf(m).title}</td>
               <td>{m.effortLabel}</td>
               <td>{harnessLabel(m)}</td>
             </tr>
@@ -85,6 +87,16 @@ codex exec --ignore-user-config --skip-git-repo-check --ephemeral \\
         project, so no repository instructions can leak in. The only retry we allow is for an infrastructure failure (a rate
         limit or an outage) that stopped a run before the model finished. When that happens, the interrupted attempt is
         listed on the build with its reason, and whatever it left on disk is kept as evidence but never published.
+      </p>
+
+      <h2>How rounds work</h2>
+      <p>
+        A new round adds the models released since the last one; it never re-runs the old ones. New models get the same
+        briefs, word for word, the same rules and the same recording script, so their builds sit next to the earlier ones on
+        every build page. Two things do change between rounds, and the facts table under each build shows both: the date,
+        and the version of the coding agent, because each round uses the agent release that supports its new models. Round
+        02 ran in Codex CLI 0.177.3, against 0.163.0 in Round 01. Videos of each round are stored under their own round, so
+        no earlier recording is replaced.
       </p>
 
       <h2>How the videos are recorded</h2>

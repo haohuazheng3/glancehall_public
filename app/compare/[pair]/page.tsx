@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allPairs, briefNouns, numberWord, pairSlug, parsePair, primaryView, tasks } from "@/lib/catalog";
+import { allPairs, briefNouns, numberWord, pairSlug, parsePair, primaryView, roundOf, tasks } from "@/lib/catalog";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 import { VideoTile } from "@/components/VideoTile";
 import s from "../../listing.module.css";
@@ -41,6 +41,12 @@ export default async function PairPage({ params }: { params: Promise<{ pair: str
           Same {numberWord(tasks.length)} briefs, same single attempt, same recording script. Watch them next to each other and
           make up your own mind.
         </p>
+        {a.round !== b.round && (
+          <p className="faint">
+            {a.name} was built in {roundOf(a).title} and {b.name} in {roundOf(b).title}, from the identical prompts; only the
+            date and the agent version differ. <Link href="/methodology">How rounds work</Link>
+          </p>
+        )}
       </header>
       <div className={c.list}>
         {tasks.map((t) => {

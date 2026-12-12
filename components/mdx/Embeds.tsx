@@ -10,8 +10,13 @@ import s from "./mdx.module.css";
 // build for that brief and model; a slug that is not in the catalog renders nothing (the content gate
 // test fails the build before that can reach production).
 
-function pickModels(keys?: string): Model[] {
-  if (!keys) return allModels;
+// Embeds with no model list show the Round 01 line-up: every post written before Round 02 talks about
+// those four, so a later round never changes what an older article's embed shows. Newer posts name
+// their models (models="gpt-6-3-astra,claude-opus-5-5") or a round (round="r02", round="all").
+const roundModels = (round = "r01") => (round === "all" ? allModels : allModels.filter((m) => m.round === round));
+
+function pickModels(keys?: string, round?: string): Model[] {
+  if (!keys) return roundModels(round);
   return keys
     .split(",")
     .map((k) => getModel(k.trim()))
@@ -23,10 +28,10 @@ function playable(run: Run | undefined) {
 }
 
 // The core tool, embedded: every selected model's recording for one brief, with the blind test one click away.
-export function BuildStage({ task, models, view, caption }: { task: string; models?: string; view?: ViewKind; caption?: string }) {
+export function BuildStage({ task, models, round, view, caption }: { task: string; models?: string; round?: string; view?: ViewKind; caption?: string }) {
   const t = getTask(task);
   if (!t) return null;
-  const ms = pickModels(models);
+  const ms = pickModels(models, round);
   const v = view && t.views.includes(view) ? view : primaryView(t);
   return <StageEmbed task={t} models={ms} initialView={v} caption={caption} />;
 }
@@ -102,9 +107,10 @@ function outputOf(run: Run) {
 }
 
 // The facts table for one brief, every model: no scores, just what happened.
-export function TaskFacts({ task }: { task: string }) {
+export function TaskFacts({ task, models, round }: { task: string; models?: string; round?: string }) {
   const t = getTask(task);
   if (!t) return null;
+  const ms = pickModels(models, round);
   return (
     <div className={`module ${s.facts}`}>
       <table>
@@ -122,7 +128,7 @@ export function TaskFacts({ task }: { task: string }) {
           </tr>
         </thead>
         <tbody>
-          {allModels.map((m) => {
+          {ms.map((m) => {
             const r = t.runs[m.key];
             if (!r) return null;
             return (
@@ -194,8 +200,8 @@ export function ModelFacts({ model }: { model: string }) {
 }
 
 // One row per model, aggregated over every brief it has finished: the numbers a comparison chart needs.
-export function ModelSummary() {
-  const rows = allModels.map((m) => {
+export function ModelSummary({ models, round }: { models?: string; round?: string } = {}) {
+  const rows = pickModels(models, round).map((m) => {
     const runs = allTasks.map((t) => t.runs[m.key]).filter((r): r is Run => Boolean(r) && r.status !== "pending");
     const ok = runs.filter((r) => r.status === "ok");
     const secs = ok.map((r) => r.seconds ?? 0).sort((a, b) => a - b);
@@ -249,14 +255,15 @@ export function ModelSummary() {
 }
 
 // API-equivalent cost of every build: one row per brief, one column per model, straight from the catalog.
-export function CostTable() {
+export function CostTable({ models, round }: { models?: string; round?: string } = {}) {
+  const ms = pickModels(models, round);
   return (
     <div className={`module ${s.facts}`}>
       <table>
         <thead>
           <tr>
             <th>Brief</th>
-            {allModels.map((m) => (
+            {ms.map((m) => (
               <th key={m.key}>{m.name}</th>
             ))}
           </tr>
@@ -267,7 +274,7 @@ export function CostTable() {
               <td>
                 <Link href={`/tasks/${t.slug}`}>{t.title}</Link>
               </td>
-              {allModels.map((m) => {
+              {ms.map((m) => {
                 const r = t.runs[m.key];
                 const cell = !r || r.status === "pending" ? "in progress" : r.apiCostUsd == null ? "not recorded" : formatUsd(r.apiCostUsd);
                 return <td key={m.key}>{cell}</td>;

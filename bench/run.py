@@ -198,7 +198,9 @@ def parse_usage(cfg, log_path):
                 turns += 1
             if ev.get("type") == "item.completed" and (ev.get("item") or {}).get("type") == "command_execution":
                 usage["commands"] = usage.get("commands", 0) + 1
-        usage.update({"input_tokens": inp, "output_tokens": out + reasoning,
+        # Codex's output_tokens already include reasoning (the API itemises them under
+        # output_tokens_details.reasoning_tokens), so reasoning is reported, never added.
+        usage.update({"input_tokens": inp, "output_tokens": out,
                       "reasoning_tokens": reasoning, "turns": turns})
     return usage
 

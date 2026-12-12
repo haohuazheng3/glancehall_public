@@ -174,9 +174,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 744063,
-     "outputTokens": 33522,
+     "outputTokens": 29403,
      "turns": 1,
-     "apiCostUsd": 2.88,
+     "apiCostUsd": 2.67,
      "files": [
       "index.html"
      ],
@@ -220,9 +220,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1290774,
-     "outputTokens": 44520,
+     "outputTokens": 36736,
      "turns": 1,
-     "apiCostUsd": 0.69,
+     "apiCostUsd": 0.61,
      "files": [
       "index.html"
      ],
@@ -383,9 +383,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 570877,
-     "outputTokens": 34875,
+     "outputTokens": 29709,
      "turns": 1,
-     "apiCostUsd": 2.79,
+     "apiCostUsd": 2.54,
      "files": [
       "index.html"
      ],
@@ -429,9 +429,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 730642,
-     "outputTokens": 36498,
+     "outputTokens": 31198,
      "turns": 1,
-     "apiCostUsd": 0.54,
+     "apiCostUsd": 0.49,
      "files": [
       "index.html"
      ],
@@ -569,9 +569,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 583950,
-     "outputTokens": 23749,
+     "outputTokens": 18660,
      "turns": 1,
-     "apiCostUsd": 2.12,
+     "apiCostUsd": 1.87,
      "files": [
       "index.html"
      ],
@@ -605,9 +605,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1065588,
-     "outputTokens": 43071,
+     "outputTokens": 29298,
      "turns": 1,
-     "apiCostUsd": 0.65,
+     "apiCostUsd": 0.51,
      "files": [
       "index.html"
      ],
@@ -759,9 +759,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1746099,
-     "outputTokens": 64440,
+     "outputTokens": 47437,
      "turns": 1,
-     "apiCostUsd": 5.64,
+     "apiCostUsd": 4.79,
      "files": [
       "game.js",
       "index.html"
@@ -796,9 +796,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 2451064,
-     "outputTokens": 61163,
+     "outputTokens": 45507,
      "turns": 1,
-     "apiCostUsd": 1.03,
+     "apiCostUsd": 0.88,
      "files": [
       "game.js",
       "index.html",
@@ -934,9 +934,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 883326,
-     "outputTokens": 27206,
+     "outputTokens": 23097,
      "turns": 1,
-     "apiCostUsd": 2.73,
+     "apiCostUsd": 2.53,
      "files": [
       "index.html"
      ],
@@ -970,9 +970,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1840515,
-     "outputTokens": 48014,
+     "outputTokens": 36280,
      "turns": 1,
-     "apiCostUsd": 0.83,
+     "apiCostUsd": 0.71,
      "files": [
       "index.html"
      ],
@@ -1136,9 +1136,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 2600030,
-     "outputTokens": 74492,
+     "outputTokens": 59951,
      "turns": 1,
-     "apiCostUsd": 7.27,
+     "apiCostUsd": 6.55,
      "files": [
       "audio.js",
       "game.js",
@@ -1176,9 +1176,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 2661941,
-     "outputTokens": 67223,
+     "outputTokens": 52699,
      "turns": 1,
-     "apiCostUsd": 1.12,
+     "apiCostUsd": 0.98,
      "files": [
       "game.js",
       "index.html",
@@ -1329,9 +1329,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1152498,
-     "outputTokens": 43120,
+     "outputTokens": 34269,
      "turns": 1,
-     "apiCostUsd": 4.17,
+     "apiCostUsd": 3.73,
      "files": [
       "index.html"
      ],
@@ -1375,9 +1375,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1015675,
-     "outputTokens": 40299,
+     "outputTokens": 33871,
      "turns": 1,
-     "apiCostUsd": 0.71,
+     "apiCostUsd": 0.64,
      "files": [
       "index.html"
      ],
@@ -1540,9 +1540,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1109222,
-     "outputTokens": 38119,
+     "outputTokens": 31390,
      "turns": 1,
-     "apiCostUsd": 3.6,
+     "apiCostUsd": 3.26,
      "files": [
       "index.html"
      ],
@@ -1586,9 +1586,9 @@
      "attempts": 1,
      "attemptNotes": [],
      "inputTokens": 1608403,
-     "outputTokens": 53095,
+     "outputTokens": 39435,
      "turns": 1,
-     "apiCostUsd": 0.83,
+     "apiCostUsd": 0.69,
      "files": [
       "index.html"
      ],

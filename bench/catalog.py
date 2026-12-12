@@ -44,7 +44,7 @@ def api_cost(model_key, meta, transcript):
         uu = ev.get("usage") or {}
         cached = uu.get("cached_input_tokens") or 0
         fresh = (uu.get("input_tokens") or 0) - cached
-        out = (uu.get("output_tokens") or 0) + (uu.get("reasoning_output_tokens") or 0)
+        out = uu.get("output_tokens") or 0  # already includes reasoning_output_tokens
         total += fresh * price["input"] / 1e6 + cached * price["cached"] / 1e6 + out * price["output"] / 1e6
         seen = True
     return round(total, 2) if seen else None

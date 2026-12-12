@@ -45,7 +45,8 @@ function words(body) {
 }
 
 // Gate 3: internal notes and placeholders never ship (any CJK text inside an English page counts too).
-const PLACEHOLDER = /\b(TODO|TBD|FIXME|XXX|lorem|ipsum)\b|\[待|待补|待确认|占位|内部|备注|注：以下|示例数据|\bspec\b|\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}/u;
+// "spec" alone is ordinary developer English (a product spec); only references to our internal writing spec are leaks.
+const PLACEHOLDER = /\b(TODO|TBD|FIXME|XXX|lorem|ipsum)\b|\[待|待补|待确认|占位|内部|备注|注：以下|示例数据|\b(?:v3|aeo|seo|writing|content|page) spec\b|\bspec(?:-v3| v3)\b|\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}/u;
 
 function internalLinkOk(href) {
   const clean = href.split("#")[0].split("?")[0].replace(/\/$/, "") || "/";

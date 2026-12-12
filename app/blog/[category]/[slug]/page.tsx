@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import { rehypeWrapTables } from "@/lib/rehype-wrap-tables";
 import rehypeSlug from "rehype-slug";
 import { formatDate, getAllPosts, getCategory, getPost, headings, readingMinutes, relatedPosts } from "@/lib/blog";
-import { JsonLd, articleLd, breadcrumbLd, faqLd } from "@/lib/seo";
+import { JsonLd, articleLd, breadcrumbLd, datasetLd, faqLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { models, numberWord, tasks } from "@/lib/catalog";
 import { Figure, Toc, mdxComponents } from "@/components/mdx/Embeds";
@@ -54,11 +54,12 @@ export default async function PostPage({ params }: { params: Promise<{ category:
     <div className="wrap">
       <JsonLd
         data={[
-          articleLd({ title: p.title, description: p.description, path, published: p.published, updated: p.updated, image: p.cover }),
+          articleLd({ title: p.h1 ?? p.title, description: p.description, path, published: p.published, updated: p.updated, image: p.cover }),
+          ...(p.dataset ? [datasetLd({ ...p.dataset, path, published: p.published, updated: p.updated, keywords: p.keywords })] : []),
           breadcrumbLd([
             { name: "Journal", path: "/blog" },
             { name: c.title, path: `/blog/${c.slug}` },
-            { name: p.title, path },
+            { name: p.h1 ?? p.title, path },
           ]),
           ...(p.faq.length ? [faqLd(p.faq)] : []),
         ]}
@@ -69,14 +70,28 @@ export default async function PostPage({ params }: { params: Promise<{ category:
           <span aria-hidden="true">/</span>
           <Link href={`/blog/${c.slug}`}>{c.title}</Link>
         </nav>
-        <h1 className="h1">{p.title}</h1>
-        <p className="lede">{p.description}</p>
+        <h1 className="h1">{p.h1 ?? p.title}</h1>
+        {p.answer ? <p className={`lede ${s.answer}`}>{p.answer}</p> : <p className="lede">{p.description}</p>}
         <p className={s.updated}>
-          By {SITE.name} · Published <time dateTime={p.published}>{formatDate(p.published)}</time>
-          {p.updated !== p.published && (
+          {p.aeo ? (
             <>
-              {" "}
-              · Updated <time dateTime={p.updated}>{formatDate(p.updated)}</time>
+              By {SITE.name} · Last updated <time dateTime={p.updated}>{formatDate(p.updated)}</time>
+              {p.updated !== p.published && (
+                <>
+                  {" "}
+                  · First published <time dateTime={p.published}>{formatDate(p.published)}</time>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              By {SITE.name} · Published <time dateTime={p.published}>{formatDate(p.published)}</time>
+              {p.updated !== p.published && (
+                <>
+                  {" "}
+                  · Updated <time dateTime={p.updated}>{formatDate(p.updated)}</time>
+                </>
+              )}
             </>
           )}{" "}
           · {readingMinutes(p.words)} min read
@@ -84,6 +99,16 @@ export default async function PostPage({ params }: { params: Promise<{ category:
       </header>
       <article className={`module ${s.body}`}>
         <div className="prose">
+          {p.takeaways && p.takeaways.length > 0 && (
+            <section aria-labelledby="key-takeaways" className={s.takeaways}>
+              <h2 id="key-takeaways">Key takeaways</h2>
+              <ul>
+                {p.takeaways.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </section>
+          )}
           <Content />
           {p.cover && p.coverCredit && <Figure src={p.cover} alt={p.coverAlt ?? p.title} width={p.coverSize?.[0] ?? 1400} height={p.coverSize?.[1] ?? 933} credit={p.coverCredit.name} creditUrl={p.coverCredit.url} />}
           {p.faq.length > 0 && (

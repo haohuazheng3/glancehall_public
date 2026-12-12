@@ -16,7 +16,7 @@ export function organizationLd() {
     slogan: SITE.tagline,
     description: SITE.description,
     foundingDate: String(SITE.foundedYear),
-    sameAs: [] as string[],
+    sameAs: ["https://github.com/haohuazheng3/glancehall_public"],
   };
 }
 
@@ -84,5 +84,25 @@ export function articleLd(a: { title: string; description: string; path: string;
     image: a.image ? [a.image] : undefined,
     author: { "@type": "Organization", name: SITE.name, url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+// Dataset pages (the GlanceHall Build Ledger and its cuts): lets search and AI engines see the data as data.
+export function datasetLd(d: { name: string; description: string; path: string; updated: string; published: string; files?: { url: string; format: string }[]; keywords?: string[]; variables?: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: d.name,
+    description: d.description,
+    url: `${SITE_URL}${d.path}`,
+    datePublished: d.published,
+    dateModified: d.updated,
+    keywords: d.keywords,
+    variableMeasured: d.variables,
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    creator: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    distribution: (d.files ?? []).map((f) => ({ "@type": "DataDownload", encodingFormat: f.format, contentUrl: f.url.startsWith("http") ? f.url : `${SITE_URL}${f.url}` })),
   };
 }

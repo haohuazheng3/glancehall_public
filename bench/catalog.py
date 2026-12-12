@@ -18,6 +18,9 @@ ROUND = {"id": "r01", "title": "Round 01", "date": "2026-10-22"}
 CODEX_PRICES = {
     "gpt-6-astra": {"input": 10.0, "cached": 1.0, "output": 50.0},
     "gpt-6-1-sol": {"input": 2.0, "cached": 0.10, "output": 10.0},
+    # Round 02 (official API pricing page, checked 2026-12-12; standard tier, prompts up to 272K tokens)
+    "gpt-6-3-astra": {"input": 8.0, "cached": 0.40, "output": 40.0},
+    "gpt-6-2-sol": {"input": 2.0, "cached": 0.10, "output": 10.0},
 }
 
 

@@ -48,6 +48,10 @@ MODELS = {
     "claude-fable-5-1": {"cli": "claude", "model": "claude-fable-5-1", "effort": "max"},
     "gpt-6-astra": {"cli": "codex", "model": "gpt-6-astra", "effort": "xhigh"},
     "gpt-6-1-sol": {"cli": "codex", "model": "gpt-6.1-sol", "effort": "xhigh"},
+    # Round 02 (2026-12): models released after Round 01, same prompts, same rules.
+    "claude-fable-5-2": {"cli": "claude", "model": "claude-fable-5-2", "effort": "max"},
+    "gpt-6-3-astra": {"cli": "codex", "model": "gpt-6.3-astra", "effort": "xhigh"},
+    "gpt-6-2-sol": {"cli": "codex", "model": "gpt-6.2-sol", "effort": "xhigh"},
 }
 
 # Order of tasks inside one model's queue (completed ones are skipped).

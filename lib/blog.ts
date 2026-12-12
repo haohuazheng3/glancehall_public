@@ -54,6 +54,30 @@ export const CATEGORIES = [
     description: "How GlanceHall tests coding models without scores: identical prompts, one attempt, fixed recording scripts and a blind test you can run in a minute. Plus what public benchmarks can and cannot show.",
     keywords: ["how to test ai models", "how to evaluate llms"],
   },
+  {
+    slug: "cost-and-limits",
+    title: "Cost & limits",
+    h1: "How much does it cost to build with AI? Per-build costs, plans and limits",
+    metaTitle: "Cost to build with AI: per-build costs, plans and limits",
+    description: "What one website, game or app actually costs to build with Claude Code or Codex, which subscription covers it, and where the usage limits bite. Measured on real builds, not estimated.",
+    keywords: ["cost to build with ai", "ai coding cost"],
+  },
+  {
+    slug: "build-data",
+    title: "Build data",
+    h1: "AI coding statistics 2026: time, cost, tokens and errors from every build",
+    metaTitle: "AI coding statistics 2026: time, cost and tokens per build",
+    description: "The GlanceHall Build Ledger cut by question: how long AI coding agents take, what each build costs, how many tokens and steps it uses, and what breaks. Every number traces back to a build you can open.",
+    keywords: ["ai coding statistics", "ai coding data"],
+  },
+  {
+    slug: "quality",
+    title: "Quality & prompts",
+    h1: "Is AI-built code any good? Quality, prompts and what to check",
+    metaTitle: "AI code quality: what one-shot builds get right and wrong",
+    description: "What one-shot AI builds get right, what they miss, how much your prompt matters, and what to check before you ship one. Judged against unedited builds you can open, not against a score.",
+    keywords: ["ai code quality", "ai generated code quality"],
+  },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
@@ -81,6 +105,13 @@ export type Post = {
   featured?: boolean;
   body: string;
   words: number;
+  // AEO v3 pages (aeo: 3): the H1 is the reader's question, the answer block sits directly under it,
+  // 3–5 takeaways follow. Older posts keep title-as-H1 and the description lede.
+  aeo?: number;
+  h1?: string;
+  answer?: string;
+  takeaways?: string[];
+  dataset?: { name: string; description: string; variables?: string[]; files?: { url: string; format: string }[] };
 };
 
 export type Hub = { title: string; description: string; updated: string; body: string };
@@ -131,6 +162,18 @@ export const getAllPosts = cache((): Post[] => {
         featured: Boolean(data.featured),
         body: content,
         words: countWords(content),
+        aeo: data.aeo ? Number(data.aeo) : undefined,
+        h1: data.h1 ? String(data.h1) : undefined,
+        answer: data.answer ? String(data.answer).trim() : undefined,
+        takeaways: Array.isArray(data.takeaways) ? data.takeaways.map(String) : undefined,
+        dataset: data.dataset
+          ? {
+              name: String(data.dataset.name),
+              description: String(data.dataset.description),
+              variables: Array.isArray(data.dataset.variables) ? data.dataset.variables.map(String) : undefined,
+              files: Array.isArray(data.dataset.files) ? data.dataset.files.map((f: { url: string; format: string }) => ({ url: String(f.url), format: String(f.format) })) : undefined,
+            }
+          : undefined,
       });
     }
   }

@@ -23,7 +23,9 @@ export const metadata: Metadata = {
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: "/" },
-  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  robots: INDEXABLE
+    ? { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } }
+    : { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: SITE.name,

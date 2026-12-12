@@ -13,6 +13,49 @@ export default function About() {
   return (
     <DocPage eyebrow="About" title={`Why ${SITE.name} exists`} intro="Because choosing a model by a number you can't see behind is a strange way to choose a tool you'll look at all day.">
       <p>
+        <strong>{SITE.name} is an independent comparison site that gives AI coding models the same prompt, lets each build once, and
+        shows the unedited results side by side, recorded and playable, for developers and builders choosing a model or coding
+        agent by what it makes.</strong>
+      </p>
+      <h2>Key facts</h2>
+      <div className="table-wrap">
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row">What it is</th>
+              <td>A visual comparison of AI coding models: identical briefs, one attempt each, no edits, no scores</td>
+            </tr>
+            <tr>
+              <th scope="row">Founded</th>
+              <td>{SITE.foundedYear}</td>
+            </tr>
+            <tr>
+              <th scope="row">Round 01</th>
+              <td>October 2026: Claude Opus 5.5, Claude Fable 5.1, GPT-6 Astra and GPT-6.1 Sol on 8 briefs, 32 builds</td>
+            </tr>
+            <tr>
+              <th scope="row">Round 02</th>
+              <td>December 2026: the same 8 briefs on models released since, starting with GPT-6.3 Astra, GPT-6.2 Sol and Claude Fable 5.2</td>
+            </tr>
+            <tr>
+              <th scope="row">Agents used</th>
+              <td>Claude Code (Anthropic) and Codex CLI (OpenAI), each at its highest reasoning setting</td>
+            </tr>
+            <tr>
+              <th scope="row">Open data</th>
+              <td>
+                <a href="/data/glancehall-build-ledger.csv">GlanceHall Build Ledger</a>: time, tokens, cost, size and errors for every build (CC BY 4.0)
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Funding</th>
+              <td>Independent; no money from model vendors</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Why we built it</h2>
+      <p>
         Every week a new model tops a leaderboard. The scores are real, but they answer a question most developers aren&apos;t
         asking. When you pick between Claude and GPT for your next project, you want to know what each one will{" "}
         <em>make</em>: whether its landing page looks designed or assembled, whether its dashboard handles the edge cases,
@@ -42,8 +85,9 @@ export default function About() {
       </ul>
       <h2>What&apos;s next</h2>
       <p>
-        Round 01 covers two Claude models and two GPT models. Next rounds add more vendors and more kinds of work. If there&apos;s
-        a brief you&apos;d like to see, or a model we should add, <Link href="/contact">tell us</Link>.
+        Round 01 covers two Claude models and two GPT models. Round 02 re-runs the same briefs on the models released since, and
+        adds Google&apos;s and xAI&apos;s coding agents. If there&apos;s a brief you&apos;d like to see, or a model we should add,{" "}
+        <Link href="/contact">tell us</Link>.
       </p>
     </DocPage>
   );

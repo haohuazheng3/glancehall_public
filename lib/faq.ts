@@ -1,5 +1,13 @@
 export const FAQ = [
   {
+    q: "What is GlanceHall?",
+    a: "GlanceHall is an independent comparison site that gives AI coding models the same prompt, lets each build once, and shows the unedited results side by side, recorded and playable. It is for developers and builders choosing a model or a coding agent by what it actually makes, not by a benchmark score.",
+  },
+  {
+    q: "Can I use your data?",
+    a: "Yes. Every build's run time, tokens, API-equivalent cost, size and recorded errors are in the GlanceHall Build Ledger, published as a CSV and a JSON file at /data/glancehall-build-ledger.csv under a CC BY 4.0 licence. Each row points to a build you can open on the site.",
+  },
+  {
     q: "Why don't you score the models?",
     a: "A score turns hundreds of design decisions into one number, and that number can't tell you whether you'd like the result. You can see things in a build that no benchmark measures: a toggle that doesn't toggle, a layout that falls apart on a phone, a game that works but isn't fun. So we show the builds and let you decide.",
   },
@@ -33,7 +41,7 @@ export const FAQ = [
   },
   {
     q: "Will you add Gemini, Grok and other models?",
-    a: "Yes, in future rounds. Subscribe on the home page and you'll get one email when the next round is live.",
+    a: "Yes. Round 02, running in December 2026, re-runs the same eight briefs on the models released since Round 01, starting with OpenAI's GPT-6.3 Astra and GPT-6.2 Sol and Anthropic's Claude Fable 5.2. Google's Gemini 4 and xAI's Grok 4.7 are next, run through each company's own coding agent. Subscribe on the home page for one email when it is live.",
   },
   {
     q: "How do I suggest a brief or report a problem?",

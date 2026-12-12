@@ -19,3 +19,21 @@
 .body :global(.prose) > :first-child {
   margin-top: 0;
 }
+
+/* AEO v3: the answer block reads as the page's first paragraph, a touch stronger than a lede. */
+.answer {
+  color: var(--text);
+  max-width: 68ch;
+}
+
+.takeaways {
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 18px 22px 8px;
+  margin-bottom: 28px;
+}
+
+.takeaways h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}

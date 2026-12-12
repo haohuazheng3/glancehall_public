@@ -19,7 +19,7 @@ const modelKeys = new Set(catalog.models.map((m) => m.key));
 const pairs = new Set();
 for (let i = 0; i < catalog.models.length; i++) for (let j = i + 1; j < catalog.models.length; j++) pairs.add(`${catalog.models[i].key}-vs-${catalog.models[j].key}`);
 const categories = ["head-to-head", "best-ai-for", "can-ai-build", "model-reviews", "coding-agents", "testing", "cost-and-limits", "build-data", "quality"];
-const staticRoutes = new Set(["/", "/tasks", "/models", "/compare", "/methodology", "/about", "/faq", "/contact", "/privacy", "/terms", "/blog", "/llms.txt", "/data/glancehall-build-ledger.csv", "/data/glancehall-build-ledger.json", ...categories.map((c) => `/blog/${c}`)]);
+const staticRoutes = new Set(["/", "/tasks", "/models", "/compare", "/methodology", "/about", "/faq", "/contact", "/privacy", "/terms", "/blog", "/llms.txt", "/data/glancehall-build-ledger.csv", "/data/glancehall-build-ledger.json", "/data/glancehall-ui-audit.csv", "/data/glancehall-ui-audit.json", ...categories.map((c) => `/blog/${c}`)]);
 
 const posts = [];
 for (const c of categories) {
@@ -85,7 +85,8 @@ function commonChecks(p, check) {
 const STOP = new Set(["a", "an", "the", "to", "of", "for", "in", "on", "with", "and", "or", "is", "it", "do", "does", "can", "you", "your", "i", "my", "what", "which", "how", "vs", "2026", "ai"]);
 const toks = (x) => String(x).toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9.]+/).map((w) => w.replace(/^\.+|\.+$/g, "")).filter(Boolean);
 const sig = (x) => toks(x).filter((w) => !STOP.has(w));
-const cover = (need, have) => { const n = sig(need); if (!n.length) return 1; const h = new Set(toks(have)); return n.filter((w) => h.has(w)).length / n.length; };
+// A dotted token such as "three.js" also counts as its parts ("three", "js").
+const cover = (need, have) => { const n = sig(need); if (!n.length) return 1; const h = new Set(toks(have).flatMap((w) => (w.includes(".") ? [w, ...w.split(".")] : [w]))); return n.filter((w) => h.has(w)).length / n.length; };
 
 function v3Problems(p) {
   const d = p.data;

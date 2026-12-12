@@ -24,7 +24,7 @@ r02,first-person-shooter,gpt-6-2-sol,codex,xhigh,ok,18.9,False,1,1894259,53173,1
 r02,first-person-shooter,gpt-6-3-astra,codex,xhigh,ok,26.7,False,1,7016582,53001,1,5.44,82826,1793,11,0,0,True,False,52
 r01,first-person-shooter,gpt-6-astra,codex,xhigh,ok,19.7,False,1,1746099,47437,1,4.79,64317,470,2,0,0,True,False,25
 r01,mobile-finance-app,claude-fable-5-1,claude,max,ok,35.2,False,1,3123914,130434,57,11.46,74321,1543,1,0,0,True,False,55
-r01,mobile-finance-app,claude-opus-5-5,claude,max,ok,69.0,False,4,25647880,294919,119,21.06,117478,2791,1,0,0,True,False,231
+r01,mobile-finance-app,claude-opus-5-5,claude,max,ok,69.0,False,4,36597079,421841,119,21.06,117478,2791,1,0,0,True,False,231
 r01,mobile-finance-app,gpt-6-1-sol,codex,xhigh,ok,13.8,False,1,1840515,36280,1,0.71,58301,560,1,0,0,True,False,27
 r02,mobile-finance-app,gpt-6-2-sol,codex,xhigh,ok,10.4,False,1,1210726,27238,1,0.48,50951,1461,1,0,0,True,False,30
 r02,mobile-finance-app,gpt-6-3-astra,codex,xhigh,ok,17.9,False,1,3189279,37120,1,3.19,119547,1452,1,0,0,True,False,29
@@ -42,7 +42,7 @@ r02,open-brief,gpt-6-2-sol,codex,xhigh,ok,12.9,False,1,1702534,31629,1,0.55,5453
 r02,open-brief,gpt-6-3-astra,codex,xhigh,ok,21.8,False,1,3261850,39968,1,3.23,205899,1144,1,0,0,True,False,46
 r01,open-brief,gpt-6-astra,codex,xhigh,ok,13.2,False,1,1152498,34269,1,3.73,60251,184,1,0,0,True,False,17
 r01,kanban-board,claude-fable-5-1,claude,max,ok,45.1,False,2,2843065,179935,41,12.83,81796,1832,1,0,0,True,True,39
-r01,kanban-board,claude-opus-5-5,claude,max,ok,100.8,False,2,19033992,445737,81,19.98,116173,2707,1,0,0,True,False,114
+r01,kanban-board,claude-opus-5-5,claude,max,ok,100.8,False,2,22549234,547535,81,19.98,116173,2707,1,0,0,True,False,114
 r01,kanban-board,gpt-6-1-sol,codex,xhigh,ok,14.5,False,1,1608403,39435,1,0.69,65053,363,1,0,0,True,False,20
 r02,kanban-board,gpt-6-2-sol,codex,xhigh,ok,14.3,False,1,2159236,37637,1,0.7,62902,1591,1,0,0,True,False,29
 r02,kanban-board,gpt-6-3-astra,codex,xhigh,ok,17.7,False,1,2665589,37368,1,2.9,136540,1536,1,0,0,True,False,25

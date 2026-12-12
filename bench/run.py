@@ -161,10 +161,18 @@ def parse_usage(cfg, log_path):
         for ev in reversed(events):
             if ev.get("type") == "result":
                 u = ev.get("usage") or {}
+                inp = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+                out = u.get("output_tokens", 0)
+                # `usage` covers the main conversation only; `modelUsage` also counts sub-agents the model
+                # started (Task/Agent tool) and is what total_cost_usd is computed from, so prefer it.
+                mu = ev.get("modelUsage") or {}
+                if mu:
+                    inp = sum(v.get("inputTokens", 0) + v.get("cacheCreationInputTokens", 0)
+                              + v.get("cacheReadInputTokens", 0) for v in mu.values())
+                    out = sum(v.get("outputTokens", 0) for v in mu.values())
                 usage = {
-                    "input_tokens": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
-                    + u.get("cache_read_input_tokens", 0),
-                    "output_tokens": u.get("output_tokens", 0),
+                    "input_tokens": inp,
+                    "output_tokens": out,
                     "num_turns": ev.get("num_turns"),
                     "api_equivalent_cost_usd": ev.get("total_cost_usd"),
                     "is_error": ev.get("is_error"),

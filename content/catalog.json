@@ -1256,8 +1256,8 @@
       "Attempt 2: The account's Claude session limit was reached (HTTP 429) after 103 minutes; an unfinished index.html was on disk and the agent was still iterating. Nothing from this attempt was published.",
       "Attempt 3: The benchmark harness itself was stopped 82 minutes in (the operator's session ended and took the runner with it). Nothing from this attempt was published; the run was restarted from scratch."
      ],
-     "inputTokens": 25647880,
-     "outputTokens": 294919,
+     "inputTokens": 36597079,
+     "outputTokens": 421841,
      "turns": 119,
      "apiCostUsd": 21.06,
      "files": [
@@ -2092,8 +2092,8 @@
      "attemptNotes": [
       "Attempt 1: The Claude CLI could not reach the API (\"Unable to connect to API: SSL certificate has expired\") and ended the run after a few seconds. No index.html existed. Nothing from this attempt was published; the model got a fresh attempt once the API was reachable again."
      ],
-     "inputTokens": 19033992,
-     "outputTokens": 445737,
+     "inputTokens": 22549234,
+     "outputTokens": 547535,
      "turns": 81,
      "apiCostUsd": 19.98,
      "files": [
